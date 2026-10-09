@@ -1,23 +1,38 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="author" content="Minerva_Juppiter" />
+        <meta name="description" content="C109のお品書きサイト" />
+        <meta
+            name="keywords"
+            content="c109, Minerva_Juppiter, 第八氷海, 八チ, ハチ"
+        />
+        <meta
+            name="theme-color"
+            content="#29052b"
+            media="(prefers-color-scheme: dark)"
+        />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="generator" content={Astro.generator} />
+        <title>C109 Menu</title>
+    </head>
+    <body>
+        <slot />
+    </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+    html {
+        color: #fff;
+        background-color: #29052b;
+    }
+    ,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+    }
 </style>
