@@ -36,10 +36,10 @@ const defaultItems: Item[] = [
     },
     {
         id: "t-shirts",
-        title: "パロディTシャツ",
+        title: "Tシャツ",
         category: "グッズ",
         shortDescription:
-            "某有名ブランドのパロディTシャツ。デザインはお楽しみ。",
+            "Tシャツ。デザインはお楽しみ。ブルーアーカイブではないです。",
         image: tshirtsImg,
         href: "/items/t-shirts",
     },
@@ -448,6 +448,7 @@ const { items = defaultItems } = Astro.props;
         .carousel-viewport {
             height: 320px;
             perspective: 800px;
+            transform: scale(0.8);
         }
 
         .carousel-cylinder,
