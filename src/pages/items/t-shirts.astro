@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import tshirtsImg from '../../assets/t-shirts.svg';
+---
+
+<Layout title="Tシャツ | C109">
+    <main class="container">
+        <a href="/">← 戻る</a>
+        <h1>Tシャツ</h1>
+        <img src={tshirtsImg.src} alt="Tシャツ" />
+    </main>
+</Layout>
+
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    img {
+        max-width: 320px;
+        margin-top: 1.5rem;
+    }
+</style>

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import massesImg from '../../assets/masses1.png';
+---
+
+<Layout title="有相無相 | C109">
+    <main class="container">
+        <a href="/">← 戻る</a>
+        <h1>有相無相</h1>
+        <img src={massesImg.src} alt="有相無相" />
+    </main>
+</Layout>
+
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    img {
+        max-width: 320px;
+        margin-top: 1.5rem;
+    }
+</style>

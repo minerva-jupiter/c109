@@ -1,0 +1,472 @@
+---
+import cobblestoneImg from "../assets/cobblestone1.png";
+import massesImg from "../assets/masses1.png";
+import tshirtsImg from "../assets/t-shirts.svg";
+
+export interface Item {
+    id: string;
+    title: string;
+    creator: string;
+    category: string;
+    shortDescription: string;
+    image: ImageMetadata;
+    href: string;
+}
+
+interface Props {
+    items?: Item[];
+}
+
+const defaultItems: Item[] = [
+    {
+        id: "cobblestone",
+        title: "玉石混淆",
+        creator: "ハチ",
+        category: "新刊",
+        shortDescription:
+            "ブルーアーカイブ二次創作短編集。イチカ、スズミがメインです。",
+        image: cobblestoneImg,
+        href: "/items/cobblestone",
+    },
+    {
+        id: "masses",
+        title: "有相無相",
+        creator: "てつ",
+        category: "新刊",
+        shortDescription: "一次創作文芸本",
+        image: massesImg,
+        href: "/items/masses",
+    },
+    {
+        id: "t-shirts",
+        title: "パロディTシャツ",
+        creator: "第八氷海",
+        category: "グッズ",
+        shortDescription:
+            "某有名ブランドのパロディTシャツ。デザインはお楽しみ。",
+        image: tshirtsImg,
+        href: "/items/t-shirts",
+    },
+];
+
+const { items = defaultItems } = Astro.props;
+---
+
+<div class="sweper-container">
+    <!-- 3D円形カルーセル Viewport -->
+    <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-cylinder" id="carouselCylinder">
+            {items.map((item, index) => (
+                <div
+                    class="carousel-item"
+                    data-index={index}
+                    data-href={item.href}
+                    style={`--item-angle: ${index * (360 / items.length)}deg;`}
+                >
+                    <div class="card-inner">
+                        <img
+                            src={item.image.src}
+                            alt={item.title}
+                            class="card-image"
+                            draggable="false"
+                        />
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="前の商品">
+            ‹
+        </button>
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="次の商品">
+            ›
+        </button>
+    </div>
+
+    <!-- インジケータードット -->
+    <div class="slide-dots">
+        {items.map((_, index) => (
+            <button
+                class={`dot ${index === 0 ? "is-active" : ""}`}
+                data-index={index}
+                aria-label={`商品 ${index + 1}`}
+            ></button>
+        ))}
+    </div>
+
+    <!-- 連動説明書き -->
+    <section class="description-container">
+        {items.map((item, index) => (
+            <div
+                class={`info-panel ${index === 0 ? "is-active" : ""}`}
+                data-index={index}
+            >
+                <div class="meta-row">
+                    <span class="category-badge">{item.category}</span>
+                    <span class="creator-name">{item.creator}</span>
+                </div>
+                <h2 class="item-title">{item.title}</h2>
+                <p class="item-desc">{item.shortDescription}</p>
+                <a href={item.href} class="detail-link">
+                    <span>詳細を見る</span>
+                    <svg
+                        class="dads-link__icon"
+                        fill="none"
+                        height="17"
+                        role="img"
+                        viewBox="0 0 16 17"
+                        width="16"
+                    >
+                        <g>
+                            <path
+                                clip-rule="evenodd"
+                                d="M3 13.5H13V9.16667H14V14.5H2V2.5H7.33333V3.5H3V13.5ZM9.33333 3.5V2.5H14V7.16667H13V4.23333L7 10.1667L6.33333 9.5L12.2667 3.5H9.33333Z"
+                                fill="currentColor"
+                                fill-rule="evenodd"
+                            ></path>
+                        </g>
+                    </svg>
+                </a>
+            </div>
+        ))}
+    </section>
+</div>
+
+<script>
+    const cylinder = document.getElementById("carouselCylinder");
+    const viewport = document.getElementById("carouselViewport");
+    const items = document.querySelectorAll<HTMLElement>(".carousel-item");
+    const infoPanels = document.querySelectorAll<HTMLElement>(".info-panel");
+    const dots = document.querySelectorAll<HTMLElement>(".dot");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const totalItems = items.length;
+    if (totalItems > 0 && cylinder) {
+        const angleStep = 360 / totalItems;
+        let currentIndex = 0;
+        let currentRotation = 0;
+
+        let isDragging = false;
+        let startX = 0;
+        let startRotation = 0;
+        let hasMoved = false;
+
+        function updateActiveState(index: number) {
+            currentIndex = index;
+
+            items.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add("is-active");
+                } else {
+                    item.classList.remove("is-active");
+                }
+            });
+
+            infoPanels.forEach((panel, i) => {
+                if (i === index) {
+                    panel.classList.add("is-active");
+                } else {
+                    panel.classList.remove("is-active");
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add("is-active");
+                } else {
+                    dot.classList.remove("is-active");
+                }
+            });
+        }
+
+        function rotateToIndex(index: number, smooth: boolean = true) {
+            if (!cylinder) return;
+
+            const targetAngle = -index * angleStep;
+            const diff =
+                ((targetAngle - (currentRotation % 360) + 540) % 360) - 180;
+            currentRotation = currentRotation + diff;
+
+            if (smooth) {
+                cylinder.style.transition = "transform 0.5s ease-out";
+            } else {
+                cylinder.style.transition = "none";
+            }
+
+            cylinder.style.transform = `rotateY(${currentRotation}deg)`;
+            updateActiveState(index);
+        }
+
+        updateActiveState(0);
+
+        prevBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const nextIdx = (currentIndex - 1 + totalItems) % totalItems;
+            rotateToIndex(nextIdx);
+        });
+
+        nextBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const nextIdx = (currentIndex + 1) % totalItems;
+            rotateToIndex(nextIdx);
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                const index = Number(dot.getAttribute("data-index"));
+                rotateToIndex(index);
+            });
+        });
+
+        items.forEach((item) => {
+            item.addEventListener("click", () => {
+                if (hasMoved) return;
+                const itemIdx = Number(item.getAttribute("data-index"));
+                const href = item.getAttribute("data-href");
+
+                if (currentIndex === itemIdx) {
+                    if (href) window.location.href = href;
+                } else {
+                    rotateToIndex(itemIdx);
+                }
+            });
+        });
+
+        function onPointerDown(e: MouseEvent | TouchEvent) {
+            if (!cylinder) return;
+            isDragging = true;
+            hasMoved = false;
+            cylinder.style.transition = "none";
+
+            const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+            startX = clientX;
+            startRotation = currentRotation;
+        }
+
+        function onPointerMove(e: MouseEvent | TouchEvent) {
+            if (!isDragging || !cylinder) return;
+            const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+            const deltaX = clientX - startX;
+
+            if (Math.abs(deltaX) > 6) {
+                hasMoved = true;
+            }
+
+            currentRotation = startRotation + deltaX * 0.35;
+            cylinder.style.transform = `rotateY(${currentRotation}deg)`;
+        }
+
+        function onPointerUp() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            let normalized = (-currentRotation / angleStep) % totalItems;
+            if (normalized < 0) normalized += totalItems;
+            const targetIndex = Math.round(normalized) % totalItems;
+
+            rotateToIndex(targetIndex, true);
+        }
+
+        viewport?.addEventListener("mousedown", onPointerDown);
+        window.addEventListener("mousemove", onPointerMove);
+        window.addEventListener("mouseup", onPointerUp);
+
+        viewport?.addEventListener("touchstart", onPointerDown, {
+            passive: true,
+        });
+        window.addEventListener("touchmove", onPointerMove, { passive: true });
+        window.addEventListener("touchend", onPointerUp);
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") {
+                const nextIdx = (currentIndex - 1 + totalItems) % totalItems;
+                rotateToIndex(nextIdx);
+            } else if (e.key === "ArrowRight") {
+                const nextIdx = (currentIndex + 1) % totalItems;
+                rotateToIndex(nextIdx);
+            }
+        });
+    }
+</script>
+
+<style>
+    .sweper-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* 3D円形カルーセルの配置と3D設定 */
+    .carousel-viewport {
+        width: 100%;
+        max-width: 800px;
+        height: 380px;
+        perspective: 1000px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        cursor: grab;
+    }
+
+    .carousel-viewport:active {
+        cursor: grabbing;
+    }
+
+    .carousel-cylinder {
+        width: 220px;
+        height: 320px;
+        position: relative;
+        transform-style: preserve-3d;
+        transform-origin: 50% 50%;
+    }
+
+    .carousel-item {
+        position: absolute;
+        width: 220px;
+        height: 320px;
+        top: 0;
+        left: 0;
+        transform-style: preserve-3d;
+        transform: rotateY(var(--item-angle)) translateZ(250px);
+        cursor: pointer;
+    }
+
+    .carousel-item:not(.is-active) {
+        opacity: 0.5;
+    }
+
+    .card-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    /* ナビボタン */
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: inherit;
+        padding: 0.5rem 1rem;
+    }
+
+    .prev-btn {
+        left: 10px;
+    }
+
+    .next-btn {
+        right: 10px;
+    }
+
+    /* ドットインジケーター */
+    .slide-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        opacity: 0.3;
+    }
+
+    .dot.is-active {
+        opacity: 1;
+    }
+
+    /* 連動説明書き */
+    .description-container {
+        width: 100%;
+        max-width: 480px;
+        min-height: 160px;
+        position: relative;
+        margin-top: 1.5rem;
+    }
+
+    .info-panel {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .info-panel.is-active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .meta-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    /* リンクの配置とホバー時下線 */
+    .detail-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .detail-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .dads-link__icon {
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+        .carousel-viewport {
+            height: 320px;
+            perspective: 800px;
+        }
+
+        .carousel-cylinder,
+        .carousel-item {
+            width: 180px;
+            height: 260px;
+        }
+
+        .carousel-item {
+            transform: rotateY(var(--item-angle)) translateZ(190px);
+        }
+
+        .nav-btn {
+            display: none;
+        }
+    }
+</style>

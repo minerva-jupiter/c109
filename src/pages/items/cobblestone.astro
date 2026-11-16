@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import cobblestoneImg from '../../assets/cobblestone1.png';
+---
+
+<Layout title="玉石混淆 | C109">
+    <main class="container">
+        <a href="/">← 戻る</a>
+        <h1>玉石混淆</h1>
+        <img src={cobblestoneImg.src} alt="玉石混淆" />
+    </main>
+</Layout>
+
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    img {
+        max-width: 320px;
+        margin-top: 1.5rem;
+    }
+</style>
