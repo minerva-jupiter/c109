@@ -1,25 +1,39 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import tshirtsImg from '../../assets/t-shirts.svg';
+import Layout from "../../layouts/Layout.astro";
+import tshirtsImg from "../../assets/t-shirts.svg";
+import "../../styles/product.css";
 ---
 
-<Layout title="Tシャツ | C109">
-    <main class="container">
-        <a href="/">← 戻る</a>
-        <h1>Tシャツ</h1>
-        <img src={tshirtsImg.src} alt="Tシャツ" />
+<Layout title="パロディTシャツ | C109">
+    <main class="product-page">
+        <nav class="breadcrumb">
+            <a href="/">← お品書き一覧</a>
+        </nav>
+
+        <header class="product-header">
+            <h1 class="product-title">パロディTシャツ</h1>
+            <p class="product-price">¥3,000（頒布予定価格）</p>
+        </header>
+
+        <div class="product-media">
+            <img src={tshirtsImg.src} alt="パロディTシャツ" />
+        </div>
+
+        <div class="product-details">
+            <section class="detail-section">
+                <h2>作品紹介</h2>
+                <p>某有名ブランドのパロディTシャツ。デザインはお楽しみ。</p>
+            </section>
+
+            <section class="detail-section">
+                <h2>仕様</h2>
+                <dl class="specs-list">
+                    <div class="spec-row">
+                        <dt>サイズ</dt>
+                        <dd>S / M / L</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
     </main>
 </Layout>
-
-<style>
-    .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 2rem 1rem;
-    }
-
-    img {
-        max-width: 320px;
-        margin-top: 1.5rem;
-    }
-</style>

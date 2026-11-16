@@ -1,25 +1,40 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import massesImg from '../../assets/masses1.png';
+import Layout from "../../layouts/Layout.astro";
+import massesImg from "../../assets/masses1.png";
+import "../../styles/product.css";
 ---
 
 <Layout title="有相無相 | C109">
-    <main class="container">
-        <a href="/">← 戻る</a>
-        <h1>有相無相</h1>
-        <img src={massesImg.src} alt="有相無相" />
+    <main class="product-page">
+        <nav class="breadcrumb">
+            <a href="/">← お品書き一覧</a>
+        </nav>
+
+        <header class="product-header">
+            <h1 class="product-title">有相無相</h1>
+            <p class="product-price">¥1,000（頒布予定価格）</p>
+        </header>
+
+        <div class="product-media">
+            <img src={massesImg.src} alt="有相無相" />
+        </div>
+
+        <div class="product-details">
+            <section class="detail-section">
+                <h2>作品紹介</h2>
+                <p>一次創作文芸本</p>
+            </section>
+
+            <section class="detail-section">
+                <h2>収録作品</h2>
+                <ul class="contents-list">
+                    <li>鬱病先生</li>
+                    <li>太陽の余興</li>
+                    <li>カラナル</li>
+                    <li>天</li>
+                    <li>８</li>
+                </ul>
+            </section>
+        </div>
     </main>
 </Layout>
-
-<style>
-    .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 2rem 1rem;
-    }
-
-    img {
-        max-width: 320px;
-        margin-top: 1.5rem;
-    }
-</style>

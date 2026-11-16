@@ -1,25 +1,63 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import cobblestoneImg from '../../assets/cobblestone1.png';
+import Layout from "../../layouts/Layout.astro";
+import cobblestoneImg from "../../assets/cobblestone1.png";
+import "../../styles/product.css";
 ---
 
 <Layout title="玉石混淆 | C109">
-    <main class="container">
-        <a href="/">← 戻る</a>
-        <h1>玉石混淆</h1>
-        <img src={cobblestoneImg.src} alt="玉石混淆" />
+    <main class="product-page">
+        <nav class="breadcrumb">
+            <a href="/">← お品書き一覧</a>
+        </nav>
+
+        <header class="product-header">
+            <h1 class="product-title">玉石混淆</h1>
+            <p class="product-price">¥1,000（頒布予定価格）</p>
+        </header>
+
+        <div class="product-media">
+            <img src={cobblestoneImg.src} alt="玉石混淆" />
+        </div>
+
+        <div class="product-details">
+            <section class="detail-section">
+                <h2>作品紹介</h2>
+                <p>
+                    ブルーアーカイブ二次創作短編集。イチカ、スズミがメインです。
+                </p>
+            </section>
+
+            <section class="detail-section">
+                <h2>収録作品</h2>
+                <ul class="contents-list">
+                    <li>
+                        <a
+                            href="https://www.pixiv.net/novel/show.php?id=28150234"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            可哀想なおにぎり（スズミ×先生）
+                            <svg
+                                fill="none"
+                                height="15"
+                                viewBox="0 0 16 17"
+                                width="15"
+                                style="vertical-align: -2px; margin-left: 4px;"
+                            >
+                                <path
+                                    clip-rule="evenodd"
+                                    d="M3 13.5H13V9.17H14V14.5H2V2.5H7.33V3.5H3V13.5ZM9.33 3.5V2.5H14V7.17H13V4.23L7 10.17L6.33 9.5L12.27 3.5H9.33Z"
+                                    fill="currentColor"
+                                    fill-rule="evenodd"
+                                ></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>What a funny harmony（スズミ×イチカ）</li>
+                    <li>キヤンプ（イチカ×先生）</li>
+                    <li>炎症（イチカ×スズミ）</li>
+                </ul>
+            </section>
+        </div>
     </main>
 </Layout>
-
-<style>
-    .container {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 2rem 1rem;
-    }
-
-    img {
-        max-width: 320px;
-        margin-top: 1.5rem;
-    }
-</style>

@@ -1,0 +1,215 @@
+.product-page {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "breadcrumb breadcrumb"
+        "media      header"
+        "media      details";
+    column-gap: 4rem;
+    row-gap: 1.5rem;
+    align-items: start;
+    box-sizing: border-box;
+}
+
+.breadcrumb {
+    grid-area: breadcrumb;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.breadcrumb a {
+    color: #cfbfd7;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 商品ヘッダー（タイトル・価格） */
+.product-header {
+    grid-area: header;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 1.5rem;
+}
+
+.product-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.product-price {
+    font-size: 1.15rem;
+    color: #f3eff5;
+    margin: 0;
+    font-feature-settings: "tnum";
+}
+
+/* メディア（画像） */
+.product-media {
+    grid-area: media;
+    position: sticky;
+    top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-media img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+/* 詳細情報エリア */
+.product-details {
+    grid-area: details;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-section {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1.5rem 0;
+}
+
+.detail-section:first-child {
+    padding-top: 1.25rem;
+}
+
+.detail-section h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.8rem 0;
+    text-transform: uppercase;
+    color: #d1b8dc;
+}
+
+.detail-section p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin: 0;
+    color: #e2d9e6;
+}
+
+/* 収録作品リスト */
+.contents-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #e2d9e6;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contents-list a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contents-list a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 仕様・属性リスト */
+.specs-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.spec-row dt {
+    color: #a894b3;
+}
+
+.spec-row dd {
+    margin: 0;
+    color: #f3eff5;
+    text-align: right;
+}
+
+/* スマホ表示（レスポンシブ）: タイトル・価格 -> 画像 -> 詳細説明 の順序 */
+@media (max-width: 768px) {
+    .product-page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "breadcrumb"
+            "header"
+            "media"
+            "details";
+        column-gap: 0;
+        row-gap: 1.25rem;
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    /* 画像は中央寄せを維持 */
+    .product-media {
+        position: static;
+        padding: 0.75rem 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .product-media img {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        max-height: 60vh;
+        object-fit: contain;
+    }
+
+    /* h1（header）のマージンを画像と同じ中央基準の幅に揃える */
+    .product-header {
+        border-bottom: none;
+        padding-bottom: 0;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .product-title {
+        font-size: 1.5rem;
+    }
+
+    /* パンくずリストや詳細説明も同じ幅に揃える */
+    .breadcrumb {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .product-details {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+}

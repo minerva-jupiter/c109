@@ -6,7 +6,6 @@ import tshirtsImg from "../assets/t-shirts.svg";
 export interface Item {
     id: string;
     title: string;
-    creator: string;
     category: string;
     shortDescription: string;
     image: ImageMetadata;
@@ -21,7 +20,6 @@ const defaultItems: Item[] = [
     {
         id: "cobblestone",
         title: "玉石混淆",
-        creator: "ハチ",
         category: "新刊",
         shortDescription:
             "ブルーアーカイブ二次創作短編集。イチカ、スズミがメインです。",
@@ -31,7 +29,6 @@ const defaultItems: Item[] = [
     {
         id: "masses",
         title: "有相無相",
-        creator: "てつ",
         category: "新刊",
         shortDescription: "一次創作文芸本",
         image: massesImg,
@@ -40,7 +37,6 @@ const defaultItems: Item[] = [
     {
         id: "t-shirts",
         title: "パロディTシャツ",
-        creator: "第八氷海",
         category: "グッズ",
         shortDescription:
             "某有名ブランドのパロディTシャツ。デザインはお楽しみ。",
@@ -103,7 +99,6 @@ const { items = defaultItems } = Astro.props;
             >
                 <div class="meta-row">
                     <span class="category-badge">{item.category}</span>
-                    <span class="creator-name">{item.creator}</span>
                 </div>
                 <h2 class="item-title">{item.title}</h2>
                 <p class="item-desc">{item.shortDescription}</p>
