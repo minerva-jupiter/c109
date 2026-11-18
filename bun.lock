@@ -5,7 +5,7 @@
     "": {
       "name": "c109",
       "dependencies": {
-        "astro": "^7.4.12",
+        "astro": "latest",
       },
     },
   },
