@@ -2,6 +2,7 @@
 import cobblestoneImg from "../assets/cobblestone1.png";
 import massesImg from "../assets/masses1.png";
 import tshirtsImg from "../assets/t-shirts.svg";
+import holstarImg from "../assets/holstar.png";
 
 export interface Item {
     id: string;
@@ -42,6 +43,15 @@ const defaultItems: Item[] = [
             "Tシャツ。デザインはお楽しみ。ブルーアーカイブではないです。",
         image: tshirtsImg,
         href: "/items/t-shirts",
+    },
+    {
+        id: "holstar",
+        title: "ホルスター",
+        category: "グッズ",
+        shortDescription:
+            "スマホや財布を、脇下に入れて持ち運ぶためのホルスター。",
+        image: holstarImg,
+        href: "/items/holstar",
     },
 ];
 

@@ -1,0 +1,42 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import holstarImg from "../../assets/holstar.png";
+import "../../styles/product.css";
+---
+
+<Layout title="Tシャツ | C109">
+    <main class="product-page">
+        <nav class="breadcrumb">
+            <a href="/">← お品書き一覧</a>
+        </nav>
+
+        <header class="product-header">
+            <h1 class="product-title">ホルスター</h1>
+            <p class="product-price">¥4,000（頒布予定価格）</p>
+        </header>
+
+        <div class="product-media">
+            <img src={holstarImg.src} alt="ホルスター" />
+        </div>
+
+        <div class="product-details">
+            <section class="detail-section">
+                <h2>作品紹介</h2>
+                <p>
+                    スマホや財布を、脇下に入れて持ち運ぶためのホルスター。
+                    <br />
+                    手作り品につき、個体差あります。
+                </p>
+            </section>
+
+            <section class="detail-section">
+                <h2>仕様</h2>
+                <dl class="specs-list">
+                    <div class="spec-row">
+                        <dt>ワンサイズ</dt>
+                    </div>
+                </dl>
+            </section>
+        </div>
+    </main>
+</Layout>
