@@ -1,5 +1,6 @@
 ---
 import background from "../assets/background.svg";
+import Term from "../components/Terminated.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
@@ -49,6 +50,7 @@ const {
     </head>
     <body>
         <img id="background" src={background.src} alt="" fetchpriority="high" />
+        <Term />
         <slot />
         <Footer />
     </body>
